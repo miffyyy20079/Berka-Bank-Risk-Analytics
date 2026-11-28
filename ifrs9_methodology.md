@@ -31,7 +31,7 @@ Loans are segmented into three impairment stages based on credit deterioration a
 * **Empirical Calibration & Regulatory PD Floor**: Computes $PD_{12m}$ from historical default outcomes (`status IN ('B', 'D')`) per stage, enforcing a regulatory floor via `GREATEST(..., pd_floor)` to prevent zero-PD underestimation.
 * **Stage 2 Lifetime PD Conversion**: Assuming independent annual default probabilities, projects 12-month PD across the remaining loan duration (floored at 1 year):
 
-$$PD_{\text{lifetime}} = 1 - (1 - PD_{12m})^{\max(\text{remaining\_months}/12,\ 1)}$$
+$$PD_{\text{lifetime}} = 1 - (1 - PD_{12m})^{\max(\text{remaining months}/12,\ 1)}$$
 
 #### Loss Given Default (LGD)
 
